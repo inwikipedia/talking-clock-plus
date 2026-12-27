@@ -1,0 +1,6 @@
+{
+  "extName": { "message": "TickTalk – Reliable Chimes & Reminders", "description": "Full extension name." },
+  "extShortName": { "message": "TickTalk", "description": "Short extension name." },
+  "extDesc": { "message": "Interval chimes, custom reminders, quiet hours, and visible voice fallback. All data stays on your device.", "description": "Extension description." },
+  "actionTitle": { "message": "Open TickTalk", "description": "Toolbar button tooltip." }
+}

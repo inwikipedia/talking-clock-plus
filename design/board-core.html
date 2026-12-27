@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>时语 TickTalk · 核心界面设计板</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="options.css">
+  <link rel="stylesheet" href="options-pages.css">
+  <link rel="stylesheet" href="onboarding-board.css">
+  <link rel="stylesheet" href="boards.css">
+</head>
+<body class="board">
+  <header class="board-head">
+    <div class="board-brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M20.2 10.4a8.2 8.2 0 1 0-3.1 6.4L20.4 19l-1-3.8c.5-1.4.8-3 .8-4.8Z" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.8v4.4l3 1.7" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.8" cy="5.2" r="2" fill="#FFB285"/></svg></span>
+      <div><h1>时语 <span style="color:#196C56">TICKTALK</span></h1><p>不会悄悄失灵的时间提醒助手 · 核心界面设计提案</p></div>
+    </div>
+    <div class="board-meta"><b>V0.1 · 2026.12</b><br>Chrome / Edge · Manifest V3 · 中文界面</div>
+  </header>
+
+  <section class="board-core">
+    <div class="board-left">
+      <div class="board-label"><i>01</i><h2>概览面板</h2><span>下一件时间大事、运行健康度和今日节奏，一眼可见</span></div>
+      <div class="screen-frame core-dash"><img src="exports/options-dashboard@2x.png" alt="概览面板设计稿"></div>
+    </div>
+
+    <div class="board-right">
+      <div class="board-label"><i>02</i><h2>弹窗状态</h2><span>运行中与静音中，都不需要猜</span></div>
+      <div class="popup-stack">
+        <div class="popup-frame"><img src="exports/popup-active@2x.png" alt="运行中弹窗"></div>
+        <div class="popup-frame"><img src="exports/popup-quiet@2x.png" alt="静音中弹窗"></div>
+      </div>
+      <div class="board-callouts">
+        <div class="callout"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-6 4.1 12 2.2-6H21"/></svg></span><b>可靠先于丰富</b><p>调度、语音、通知相互隔离；失败自动回退，并记录原因。</p></div>
+        <div class="callout"><span class="ci warm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.1 15.2A8.3 8.3 0 0 1 8.8 3.9 8.3 8.3 0 1 0 20.1 15.2Z"/></svg></span><b>安静必须可见</b><p>永远显示当前是否静音、为什么静音，以及几点恢复。</p></div>
+        <div class="callout"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.3 4.3L19 7"/></svg></span><b>提醒可以直接处理</b><p>弹窗和通知都能完成或稍后提醒，不再只是看过就算。</p></div>
+      </div>
+      <div class="status-map">
+        <div class="status-map-title"><span>状态表达规则</span><span>颜色 + 图标 + 明确文案，不只依赖颜色</span></div>
+        <div class="status-row">
+          <div class="status-variant"><b><i class="dot"></i>运行正常</b><span>下一次报时 · 还有 05:24</span></div>
+          <div class="status-variant warning"><b><i class="dot" style="background:#E78150"></i>已静音</b><span>11:24 自动恢复 · 期间不打扰</span></div>
+          <div class="status-variant error"><b><i class="dot" style="background:#C9564D"></i>语音异常</b><span>提示音已回退 · 查看诊断</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="board-palette">
+    <div>
+      <div class="palette-title">VISUAL SYSTEM · 色彩与气质</div>
+      <div class="palette-items">
+        <span class="swatch"><i style="background:#196C56"></i>森绿 196C56</span>
+        <span class="swatch"><i style="background:#104D3D"></i>深林 104D3D</span>
+        <span class="swatch"><i style="background:#F0ECE2"></i>米纸 F0ECE2</span>
+        <span class="swatch"><i style="background:#FFFDF8"></i>暖白 FFFDF8</span>
+        <span class="swatch"><i style="background:#F38A58"></i>杏橙 F38A58</span>
+        <span class="swatch"><i style="background:#EFC75C"></i>麦金 EFC75C</span>
+        <span class="swatch"><i style="background:#17231D"></i>墨黑 17231D</span>
+      </div>
+    </div>
+    <div class="principles">
+      <div class="principle"><b>克制、温暖、可信</b><span>像一张安静的时间便签，不做高饱和控制台。</span></div>
+      <div class="principle"><b>数字清晰，状态明确</b><span>大号等宽数字负责“现在”，小标签负责“接下来”。</span></div>
+      <div class="principle"><b>有呼吸感，但不浪费操作</b><span>高频操作留在弹窗，复杂配置进入侧栏设置。</span></div>
+      <div class="principle"><b>本地优先，离线可用</b><span>无账号、无云端、无追踪，用户数据始终属于用户。</span></div>
+    </div>
+  </footer>
+</body>
+</html>
