@@ -2,7 +2,7 @@
   "name": "talking-clock-plus",
   "version": "1.0.0",
   "private": true,
-  "description": "时语 TickTalk – 可靠、克制、状态透明的浏览器报时与提醒扩展",
+  "description": "语音报时与定时提醒 – 时语 TickTalk（Talking Clock & Reminders for Chrome）",
   "scripts": {
     "test": "node --test tests/unit/*.test.js",
     "test:e2e": "node tests/e2e/run-e2e.js",

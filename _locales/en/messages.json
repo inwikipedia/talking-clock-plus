@@ -1,6 +1,6 @@
 {
-  "extName": { "message": "TickTalk – Reliable Chimes & Reminders", "description": "Full extension name." },
+  "extName": { "message": "Talking Clock & Reminders – TickTalk", "description": "Full extension name." },
   "extShortName": { "message": "TickTalk", "description": "Short extension name." },
-  "extDesc": { "message": "Interval chimes, custom reminders, quiet hours, and visible voice fallback. All data stays on your device.", "description": "Extension description." },
-  "actionTitle": { "message": "Open TickTalk", "description": "Toolbar button tooltip." }
+  "extDesc": { "message": "Hear the time hourly or at custom intervals. Set voice reminders for breaks and mute them during quiet hours.", "description": "Extension description." },
+  "actionTitle": { "message": "TickTalk · Talking Clock & Reminders", "description": "Toolbar button tooltip." }
 }

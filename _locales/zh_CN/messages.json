@@ -1,6 +1,6 @@
 {
-  "extName": { "message": "时语 TickTalk – 可靠报时与自定义提醒", "description": "扩展完整名称。" },
+  "extName": { "message": "语音报时与定时提醒 – 时语 TickTalk", "description": "扩展完整名称。" },
   "extShortName": { "message": "时语 TickTalk", "description": "扩展短名称。" },
-  "extDesc": { "message": "任意间隔报时、自定义提醒、安静时段与语音失败回退。所有数据仅保存在本地。", "description": "扩展简介。" },
-  "actionTitle": { "message": "打开时语 TickTalk", "description": "工具栏按钮提示。" }
+  "extDesc": { "message": "支持整点报时，也能每隔 1–720 分钟播报时间。为喝水、久坐休息或会议设置一次性或重复提醒，可选语音、提示音和桌面通知，支持夜间勿扰。", "description": "扩展简介。" },
+  "actionTitle": { "message": "时语 · 语音报时与定时提醒", "description": "工具栏按钮提示。" }
 }

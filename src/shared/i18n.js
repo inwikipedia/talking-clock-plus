@@ -2,7 +2,7 @@
   'use strict';
 
   const zh = {
-    appName: '时语 TickTalk', appInitial: '时', appDisplay: 'TickTalk',
+    appName: '语音报时与定时提醒 – 时语 TickTalk', appInitial: '时', appDisplay: 'TickTalk',
     sponsorBadge: '赞助推荐', sponsorTitle: '菜鸟集运优惠码', sponsorShort: '菜鸟集运',
     sponsorDisclosure: '仅在您主动点击时打开独立网站；不申请该站访问权限，不后台访问，也不向其发送数据。',
     sponsorPopupText: '赞助支持 · 查看菜鸟集运优惠码', sponsorSidebarTitle: '赞助支持',
@@ -83,7 +83,7 @@
   };
 
   const en = {
-    appName: 'TickTalk', appInitial: 'T', appDisplay: 'TickTalk', sponsorBadge: 'Sponsor', sponsorTitle: 'Cainiao shipping coupons', sponsorShort: 'Cainiao',
+    appName: 'Talking Clock & Reminders – TickTalk', appInitial: 'T', appDisplay: 'TickTalk', sponsorBadge: 'Sponsor', sponsorTitle: 'Cainiao shipping coupons', sponsorShort: 'Cainiao',
     sponsorDisclosure: 'Opens an independent website only when you click. No host permission is requested, no background access is made, and no data is sent.', sponsorPopupText: 'Sponsor · View Cainiao shipping coupons', sponsorSidebarTitle: 'Sponsor',
     sponsorSidebarDesc: 'Enjoying TickTalk? You can support development through this clearly labelled sponsor link.', sponsorCta: 'View coupons',
     save: 'Save', saveChanges: 'Save changes', saved: 'Saved', cancel: 'Cancel', delete: 'Delete', edit: 'Edit', add: 'Add', close: 'Close', confirm: 'Confirm', enabled: 'Enabled', disabled: 'Disabled', all: 'All', today: 'Today', next: 'Next', more: 'More', loading: 'Loading…',
