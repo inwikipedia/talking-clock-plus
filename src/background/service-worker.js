@@ -430,17 +430,16 @@ async function processDueEvents(nowInput) {
   const now = Number(nowInput) || Date.now();
   const state = await loadNormalizedState(now);
   let processed = 0;
-  let cursor = now;
   while (processed < 12) {
     const event = state.runtime.nextEvent;
     if (!event || Number(event.at) > now) break;
     await processEvent(state, event, now);
     processed += 1;
-    cursor = Math.max(now, Number(event.at) + 1);
-    projectNext(state, cursor);
+    // Include other reminders at the same instant. Completed IDs are excluded.
+    projectNext(state, Math.max(Number(event.at), now - Constants.OVERDUE_GRACE_MS) - 1);
   }
   if (state.runtime.activeMute && Number(state.runtime.activeMute.until) <= now) state.runtime.activeMute = null;
-  projectNext(state, now);
+  if (!state.runtime.nextEvent || state.runtime.nextEvent.at > now) projectNext(state, now);
   State.trimNotifications(state, now);
   await saveNormalizedState(state);
   await syncAlarms(state, now);
@@ -460,8 +459,9 @@ async function withState(mutator, options) {
   const opts = options || {};
   return enqueue(async function runWithState() {
     const now = Number(opts.now) || Date.now();
-    const state = await loadNormalizedState(now);
-    const result = await mutator(state, now);
+    const current = await loadNormalizedState(now);
+    const result = await mutator(current, now);
+    const state = State.normalizeState(current, now);
     await calibrateAndSave(state, now);
     return { state, result };
   });
@@ -568,11 +568,7 @@ async function handleMessage(message) {
   if (type === 'GET_STATE') {
     return enqueue(async function getStateTask() {
       const now = Date.now();
-      const state = await loadNormalizedState(now);
-      if (state.runtime.activeMute && Number(state.runtime.activeMute.until) <= now) state.runtime.activeMute = null;
-      projectNext(state, now);
-      await saveNormalizedState(state);
-      await syncAlarms(state, now);
+      const state = await processDueEvents(now);
       return {
         ok: true, state,
         meta: { notificationPermission: await getNotificationPermission(), version: chrome.runtime.getManifest().version, now }
@@ -584,7 +580,6 @@ async function handleMessage(message) {
     const task = await withState(async function saveSchedule(state, now) {
       state.schedule = mergeSchedule(state.schedule, message.schedule, now);
       state.schedule.nextFireAt = null;
-      state = State.normalizeState(state, now);
       return state;
     });
     return { ok: true, state: task.state };
@@ -640,7 +635,6 @@ async function handleMessage(message) {
         normalized.updatedAt = now;
         state.reminders.unshift(normalized);
       }
-      state = State.normalizeState(state, now);
       return normalized;
     });
     return { ok: true, state: task.state, reminder: task.result };
@@ -777,7 +771,7 @@ async function handleMessage(message) {
     const task = await withState(async function importTask(state, now) {
       const imported = State.parseBackup(String(message.text || ''), now);
       imported.onboardingComplete = true;
-      return imported;
+      Object.assign(state, imported);
     });
     return { ok: true, state: task.state };
   }
@@ -795,7 +789,9 @@ async function handleMessage(message) {
   }
 
   if (type === 'RESET_DATA') {
-    const task = await withState(async function resetTask(state, now) { return Constants.createDefaultState(now); });
+    const task = await withState(async function resetTask(state, now) {
+      Object.assign(state, Constants.createDefaultState(now));
+    });
     await clearAllNotifications();
     return { ok: true, state: task.state };
   }
@@ -805,7 +801,6 @@ async function handleMessage(message) {
       if (message.settings) state.settings = mergeSettings(state.settings, message.settings);
       if (message.schedule) state.schedule = mergeSchedule(state.schedule, message.schedule, now);
       state.onboardingComplete = true;
-      state = State.normalizeState(state, now);
       return state;
     });
     return { ok: true, state: task.state };
@@ -827,7 +822,7 @@ chrome.runtime.onMessage.addListener(function onMessage(message, sender, sendRes
 chrome.alarms.onAlarm.addListener(function onAlarm(alarm) {
   if (!alarm || !alarm.name) return;
   if (alarm.name === TICK_ALARM || alarm.name === NEXT_ALARM) {
-    processDueEvents(Date.now()).catch(function logError(error) { console.error('[TickTalk] alarm processing failed', error); });
+    enqueue(() => processDueEvents(Date.now())).catch(function logError(error) { console.error('[TickTalk] alarm processing failed', error); });
   } else if (alarm.name === RECOVER_ALARM) {
     withState(async function recover(state, now) {
       if (state.runtime.activeMute && Number(state.runtime.activeMute.until) <= now) state.runtime.activeMute = null;
@@ -883,10 +878,13 @@ async function initialize(reason) {
     const now = Date.now();
     const loaded = await State.loadState(chrome.storage.local, now);
     let state = loaded.state;
+    if (reason === 'install' && !state.onboardingComplete) state.schedule.enabled = false;
     await saveNormalizedState(state);
     await ensureWatchdogAlarm();
     await processDueEvents(now);
-    if (reason === 'install') console.info('[TickTalk] installed and scheduler initialized');
+    if (reason === 'install' && !state.onboardingComplete) {
+      await chrome.tabs.create({url: chrome.runtime.getURL('src/options/options.html#onboard')});
+    }
   });
 }
 

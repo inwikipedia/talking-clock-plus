@@ -116,7 +116,7 @@ button { cursor: pointer; }
 .sponsor-popup-copy { flex: 1; min-width: 0; }
 .sponsor-popup-copy b { display: block; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sponsor-popup-copy em { display: inline-block; font-style: normal; background: #F2D8BD; color: #85451F; border-radius: 5px; font-size: 8px; padding: 1px 4px; margin-right: 5px; vertical-align: 1px; }
-.sponsor-popup-copy small { display: block; color: var(--muted); font-size: 8.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sponsor-popup-copy small { display: block; color: var(--muted); font-size: 8.5px; margin-top: 2px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
 .sponsor-arrow { color: #9A6848; flex: 0 0 auto; }
 .popup-footer { margin-top: auto; padding: 2px 1px 0; display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 8.8px; color: var(--muted); white-space: nowrap; flex: 0 0 auto; }
 .footer-status { display: flex; align-items: center; gap: 4px; min-width: 0; }

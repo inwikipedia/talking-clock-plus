@@ -38,14 +38,14 @@
   function brandHtml(locale, options) {
     const opts = options || {};
     const name = locale === 'zh_CN' ? '时语' : 'TickTalk';
-    const sub = opts.compact ? '' : '<span class="brand-en">TICKTALK</span>';
+    const sub = opts.compact || locale !== 'zh_CN' ? '' : '<span class="brand-en">TICKTALK</span>';
     return '<div class="brand"><span class="brand-mark">' + Icons.brandMark() + '</span><span class="brand-copy"><span class="brand-name">' + escapeHtml(name) + '</span>' + sub + '</span></div>';
   }
 
   function sponsorPopupHtml(locale) {
     return '<a class="sponsor-popup" href="' + Constants.SPONSOR_URL + '" target="_blank" rel="noopener noreferrer" data-sponsor-link="popup" aria-label="' + escapeHtml(t(locale, 'sponsorPopupLabel')) + '">' +
       '<span class="sponsor-icon">' + Icons.icon('heart', 15) + '</span>' +
-      '<span class="sponsor-popup-copy"><b><em>' + escapeHtml(t(locale, 'sponsorBadge')) + '</em>' + escapeHtml(t(locale, 'sponsorTitle')) + '</b><small>' + escapeHtml(locale === 'zh_CN' ? '明确赞助 · 点击后打开独立网站' : 'Clearly labelled sponsor · opens an independent site') + '</small></span>' +
+      '<span class="sponsor-popup-copy"><b><em>' + escapeHtml(t(locale, 'sponsorBadge')) + '</em>' + escapeHtml(t(locale, 'sponsorTitle')) + '</b><small>' + escapeHtml(t(locale, 'sponsorDisclosure')) + '</small></span>' +
       '<span class="sponsor-arrow">' + Icons.icon('external', 15) + '</span>' +
       '</a>';
   }

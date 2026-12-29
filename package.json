@@ -8,5 +8,8 @@
     "test:e2e": "node tests/e2e/run-e2e.js",
     "icons": "python scripts/generate_icons.py",
     "package": "python scripts/package.py"
+  },
+  "devDependencies": {
+    "playwright": "1.65.0"
   }
 }

@@ -373,7 +373,7 @@
     candidates.sort(function byTime(a, b) {
       if (a.at !== b.at) return a.at - b.at;
       const rank = { schedule: 0, reminder: 1, snooze: 2 };
-      return (rank[a.kind] || 9) - (rank[b.kind] || 9);
+      return (rank[a.kind] ?? 9) - (rank[b.kind] ?? 9);
     });
     return candidates[0];
   }

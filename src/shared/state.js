@@ -300,6 +300,9 @@
   function parseBackup(text, nowInput) {
     const parsed = JSON.parse(text);
     const raw = parsed && parsed.app === 'ticktalk' && isObject(parsed.state) ? parsed.state : parsed;
+    if (!isObject(raw) || !isObject(raw.settings) || !isObject(raw.schedule) || !Array.isArray(raw.reminders)) {
+      throw new Error('invalid_backup');
+    }
     return normalizeState(raw, nowInput);
   }
 
